@@ -1,0 +1,36 @@
+=== Kiểm tra sau khi tách phần xử lý lịch đặt ra server/bookings.js (trước commit 04ed31c) ===
+
+1. `npm test`:
+ok 1 - đặt được một lịch hợp lệ
+ok 2 - giờ kết thúc không sau giờ bắt đầu thì bị từ chối
+ok 3 - đặt chồng giờ cùng phòng bị từ chối
+ok 4 - hai lịch liền kề đều được nhận
+ok 5 - chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì
+ok 6 - đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày
+ok 7 - hủy lịch chỉ đổi trạng thái, không xóa dòng
+ok 8 - hủy lịch không tồn tại trả 404
+ok 9 - hủy lịch đã qua bị từ chối, lịch vẫn "Đã đặt"
+ok 10 - GET /api/bookings?owner=... chỉ trả lịch của đúng chủ sở hữu kèm tên phòng
+ok 11 - đặt lặp với skipConflicts=true bỏ qua tuần trùng và chỉ tạo các tuần còn trống cùng seriesId
+ok 12 - đặt lặp với số tuần ngoài khoảng 2..12 hoặc không nguyên bị từ chối 400
+ok 13 - hủy chuỗi lặp với scope=following hủy từ buổi chọn trở đi và giữ nguyên buổi trước đó
+ok 14 - GET /api/rooms?date=... trả khung giờ đã đặt sắp tăng dần, bỏ lịch đã hủy và cho đặt lại khung giờ đã hủy
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+
+2. `git status -u`:
+On branch master
+Changes not staged for commit:
+	modified:   server/index.js
+Untracked files:
+	server/bookings.js
+
+3. `git diff --stat -- tests`:
+(trống hoàn toàn — không có bất kỳ sửa đổi nào trong thư mục tests/)
+
+4. `git diff --stat`:
+ server/index.js | 160 ++------------------------------------------------------
+ 1 file changed, 3 insertions(+), 157 deletions(-)

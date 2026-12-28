@@ -1,0 +1,25 @@
+=== Thêm 5 test giữ hành vi (tests/booking-characterization.test.js) và thử làm hỏng từng chỗ ===
+
+1. Chạy `npm test` sau khi thêm test (commit 77ba942):
+ok 1..9 (tests/booking-basics.test.js)
+ok 10 - GET /api/bookings?owner=... chỉ trả lịch của đúng chủ sở hữu kèm tên phòng
+ok 11 - đặt lặp với skipConflicts=true bỏ qua tuần trùng và chỉ tạo các tuần còn trống cùng seriesId
+ok 12 - đặt lặp với số tuần ngoài khoảng 2..12 hoặc không nguyên bị từ chối 400
+ok 13 - hủy chuỗi lặp với scope=following hủy từ buổi chọn trở đi và giữ nguyên buổi trước đó
+ok 14 - GET /api/rooms?date=... trả khung giờ đã đặt sắp tăng dần, bỏ lịch đã hủy và cho đặt lại khung giờ đã hủy
+# tests 14, # pass 14, # fail 0
+
+2. Thử làm hỏng từng hành vi (chạy `node --test tests/booking-characterization.test.js`, hoàn nguyên sau mỗi lần):
+- Mutation 1 (bỏ lọc owner ở GET /api/bookings):
+  not ok 1 - GET /api/bookings?owner=... -> # tests 5, # pass 4, # fail 1 (EXIT=1) -> ĐỎ!
+- Mutation 2 (bỏ kiểm tra !skipConflicts ở POST /api/bookings):
+  not ok 2 - đặt lặp với skipConflicts=true -> # tests 5, # pass 4, # fail 1 (EXIT=1) -> ĐỎ!
+- Mutation 3 (bỏ kiểm tra weeks < 2 || weeks > 12):
+  not ok 3 - đặt lặp với số tuần ngoài khoảng 2..12 -> # tests 5, # pass 4, # fail 1 (EXIT=1) -> ĐỎ!
+- Mutation 4 (phá nhánh scope === 'following' ở cancel):
+  not ok 4 - hủy chuỗi lặp với scope=following -> # tests 5, # pass 4, # fail 1 (EXIT=1) -> ĐỎ!
+- Mutation 5 (bỏ lọc status = 'booked' ở GET /api/rooms?date):
+  not ok 5 - GET /api/rooms?date=... -> # tests 5, # pass 4, # fail 1 (EXIT=1) -> ĐỎ!
+
+Kết luận: Cả 5 test mới đều thực sự canh đúng hành vi; khi phá từng hành vi, đúng test tương ứng chuyển đỏ.
+Đã commit bộ test mới tại commit 77ba942 trước khi tách tệp.
